@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tolov</title>
+    <link rel="stylesheet" href="./help.css">
+</head>
+<body>
+    <div class="checkout-wrapper">
+        <div id="cart-section" class="checkout-card">
+            <h2 class="section-title"><i class="fas fa-shopping-cart"></i> Savatcha</h2>
+            <div id="cart-items-container" class="cart-items"></div>
+            <div id="cart-summary" class="summary-box" style="display:none;">
+                <div class="total-row">
+                    <span>Jami summa:</span>
+                    <b id="cart-total-price">0 so'm</b>
+                </div>
+                <button onclick="goToPayment()" class="btn-primary">Rasmiylashtirishga o'tish</button>
+            </div>
+        </div>
+    
+        <div id="payment-section" class="checkout-card hidden animate-in">
+            <h2 class="section-title">To'lov usuli</h2>
+            <div class="payment-methods">
+                <label class="method-option">
+                    <input type="radio" name="pay-system" value="click" onclick="showCardInput()">
+                    <div class="method-box">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a2/CLICK_logo.png" alt="Click">
+                    </div>
+                </label>
+                <label class="method-option">
+                    <input type="radio" name="pay-system" value="payme" onclick="showCardInput()">
+                    <div class="method-box">
+                        <img src="https://cdn.payme.uz/logo/payme_color.svg" alt="Payme">
+                    </div>
+                </label>
+            </div>
+    
+            <div id="card-input-box" class="hidden animate-in">
+                <div class="input-field">
+                    <label>Karta raqami</label>
+                    <input type="text" id="card-num" placeholder="8600 **** **** ****" maxlength="19">
+                </div>
+                <div class="input-field">
+                    <label>Amal qilish muddati</label>
+                    <input type="text" id="card-exp" placeholder="MM/YY" maxlength="5">
+                </div>
+                <button onclick="goToSms()" class="btn-primary">Davom etish</button>
+            </div>
+        </div>
+    
+        <div id="sms-section" class="checkout-card hidden animate-in">
+            <div class="sms-verify">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Tasdiqlash kodi</h3>
+                <p>Karta raqamingizga biriktirilgan telefonga kod yuborildi.</p>
+                <input type="text" id="sms-code" placeholder="· · · · ·" maxlength="5">
+                <button onclick="processPayment()" class="btn-success">To'lovni tasdiqlash</button>
+            </div>
+        </div>
+    
+        <div id="receipt-section" class="receipt-wrapper hidden animate-in">
+            <div class="receipt-paper" id="printable-receipt">
+                <div class="receipt-header">
+                    <div class="success-icon">✓</div>
+                    <h3>To'lov muvaffaqiyatli!</h3>
+                    <p id="receipt-date"></p>
+                </div>
+                <div class="receipt-body">
+                    <div id="receipt-items-list"></div>
+                    <div class="receipt-divider"></div>
+                    <div class="receipt-row total">
+                        <span>TO'LANDI:</span>
+                        <span id="receipt-total-amount">0 so'm</span>
+                    </div>
+                </div>
+                <div class="receipt-footer">
+                    <img id="qr-code-img" src="" alt="QR">
+                    <p>E-Apteka - Salomatligingiz biz uchun muhim!</p>
+                </div>
+            </div>
+            <button onclick="location.reload()" class="btn-outline">Yopish va Bosh sahifaga qaytish</button>
+        </div>
+    </div>
+    <script src="./script.js"></script>
+</body>
+</html>

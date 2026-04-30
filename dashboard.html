@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-APTEKA | Adminstrator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #10b981;
+            --secondary: #3b82f6;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--light); display: flex; height: 100vh; overflow: hidden; }
+
+        /* SIDEBAR */
+        .sidebar { width: 260px; background: var(--dark); color: white; display: flex; flex-direction: column; transition: 0.3s; }
+        .logo { padding: 30px 20px; font-size: 22px; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 10px; }
+        .nav-menu { flex: 1; padding: 10px; }
+        .nav-item { 
+            padding: 15px; display: flex; align-items: center; gap: 12px; color: #94a3b8; 
+            text-decoration: none; border-radius: 8px; cursor: pointer; transition: 0.2s; margin-bottom: 5px;
+        }
+        .nav-item:hover, .nav-item.active { background: #1e293b; color: white; border-left: 4px solid var(--primary); }
+
+        /* MAIN CONTENT */
+        .main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
+        header { 
+            height: 70px; background: white; display: flex; align-items: center; 
+            justify-content: space-between; padding: 0 30px; border-bottom: 1px solid #e2e8f0; 
+        }
+
+        /* STAT CARDS */
+        .dashboard { padding: 30px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 30px; }
+        .stat-card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 15px; }
+        .stat-card i { font-size: 24px; padding: 15px; border-radius: 10px; }
+        .bg-i-green { background: #dcfce7; color: var(--primary); }
+        .bg-i-blue { background: #dbeafe; color: var(--secondary); }
+        .bg-i-orange { background: #ffedd5; color: var(--warning); }
+
+        /* TABLES */
+        .table-container { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th { text-align: left; padding: 15px; background: #f1f5f9; color: #64748b; font-size: 13px; text-transform: uppercase; }
+        td { padding: 15px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+        .product-img { width: 45px; height: 45px; border-radius: 8px; object-fit: cover; border: 1px solid #eee; }
+        
+        /* STATUS BADGES */
+        .badge { padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .badge-success { background: #dcfce7; color: #15803d; }
+        .badge-warning { background: #fef3c7; color: #92400e; animation: blink 1.5s infinite; }
+        
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+
+        /* CHARTS */
+        .charts-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo"><i class="fas fa-prescription-bottle-alt"></i> E-APTEKA</div>
+        <nav class="nav-menu">
+            <div class="nav-item active"><i class="fas fa-home"></i> Bosh sahifa</div>
+            <div class="nav-item"><i class="fas fa-pills"></i> Omborxona</div>
+            <div class="nav-item"><i class="fas fa-shopping-cart"></i> Buyurtmalar</div>
+            <div class="nav-item"><i class="fas fa-file-alt"></i> Hisobotlar</div>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header>
+            <h2>Boshqaruv Paneli</h2>
+            <div class="user"><i class="fas fa-user-circle"></i> Sherzod Ortiqboyev</div>
+        </header>
+
+        <div class="dashboard">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-money-bill-wave bg-i-green"></i>
+                    <div><p>Haftalik sotuv</p><h3>18,450,000 UZS</h3></div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-box bg-i-blue"></i>
+                    <div><p>Jami dorilar</p><h3>452 tur</h3></div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-exclamation-triangle bg-i-orange"></i>
+                    <div><p>Kam qolganlar</p><h3 id="lowStockCount">0 ta</h3></div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-truck bg-i-blue"></i>
+                    <div><p>Kutilayotgan</p><h3>14 ta</h3></div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="table-container">
+                    <h3>Haftalik sotuv grafigi</h3>
+                    <canvas id="salesChart" height="100"></canvas>
+                </div>
+                <div class="table-container">
+                    <h3>Kategoriyalar</h3>
+                    <canvas id="catChart"></canvas>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3>Omborxonadagi mahsulotlar (Monitoring)</h3>
+                    <input type="text" placeholder="Qidirish..." style="padding: 8px; border: 1px solid #ddd; border-radius: 5px;">
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rasm</th>
+                            <th>Nomi</th>
+                            <th>Kategoriya</th>
+                            <th>Narxi</th>
+                            <th>Qoldiq</th>
+                            <th>Holat</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productTable">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const medicines = [
+            { name: "Azitrom", price: "100 000", stock: 45, cat: "Antibiotik", img: "./image/nim.jpg" },
+            { name: "Noshpa", price: "89 000", stock: 8, cat: "Og'riq qoldiruvchi", img: "./image/nosh.jpg" },
+            { name: "Kupen", price: "70 000", stock: 5, cat: "Og'riq qoldiruvchi", img: "./image/kku.jpg" },
+            { name: "Parastamol", price: "10 000", stock: 120, cat: "Isitma tushiruvchi", img: "./image/nnn.jpg" },
+            { name: "Amaferon", price: "79 000", stock: 25, cat: "Gripga qarshi", img: "./image/ama.jpg" },
+            { name: "Siteramol", price: "20 000", stock: 60, cat: "Isitma tushiruvchi", img: "./image/si.jpg" },
+            { name: "Teraflyu (Limon)", price: "79 000", stock: 15, cat: "Gripga qarshi", img: "./image/Teraflyu.jfif" },
+            { name: "Nurofen bolalar uchun", price: "51 400", stock: 3, cat: "Bolalar uchun", img: "./image/Nurofen.jfif" }
+        ];
+
+        function loadProducts() {
+            const tbody = document.getElementById('productTable');
+            let lowStock = 0;
+
+            tbody.innerHTML = medicines.map(m => {
+                const isLow = m.stock < 10;
+                if(isLow) lowStock++;
+                
+                return `
+                    <tr>
+                        <td><img src="${m.img}" class="product-img"></td>
+                        <td><b>${m.name}</b></td>
+                        <td>${m.cat}</td>
+                        <td>${m.price} so'm</td>
+                        <td>${m.stock} dona</td>
+                        <td>
+                            <span class="badge ${isLow ? 'badge-warning' : 'badge-success'}">
+                                ${isLow ? 'Kam qolgan!' : 'Sotuvda mavjud'}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+            
+            document.getElementById('lowStockCount').innerText = lowStock + " ta";
+        }
+
+        // Grafiklarni chizish
+        function initCharts() {
+            const salesCtx = document.getElementById('salesChart').getContext('2d');
+            new Chart(salesCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Du', 'Se', 'Cho', 'Pa', 'Ju', 'Sha', 'Ya'],
+                    datasets: [{
+                        label: 'Sotuv hajmi',
+                        data: [12, 19, 15, 25, 22, 30, 28],
+                        borderColor: '#10b981',
+                        tension: 0.4,
+                        fill: true,
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)'
+                    }]
+                }
+            });
+
+            const catCtx = document.getElementById('catChart').getContext('2d');
+            new Chart(catCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Antibiotik', 'Og\'riq qoldiruvchi', 'Vitamin'],
+                    datasets: [{
+                        data: [40, 35, 25],
+                        backgroundColor: ['#10b981', '#3b82f6', '#f59e0b']
+                    }]
+                }
+            });
+        }
+
+        window.onload = () => {
+            loadProducts();
+            initCharts();
+        };
+    </script>
+</body>
+</html>

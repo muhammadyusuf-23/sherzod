@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-APTEKA</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo">
+                <a href="./index.html">
+                    <h3 class="name">E-Apteka</h3>
+                </a>
+            </div>
+
+            <div class="search-container">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Dori, vitamin, kosmetika qidirish..." class="search-input">
+                    <button id="searchButton" class="search-btn"><i class="fas fa-search"></i></button> 
+                </div>
+            </div>
+            
+
+            <nav class="user-nav">
+                <a href="./katalog.html" class="nav-item">
+                    <i class="fas fa-list-alt"></i>
+                    <span>Katalog</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Filiallar</span>
+                </a>
+                <a href="./register.html" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>Kirish</span>
+                </a>
+                <a href="./shop.html" class="nav-item cart-item">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Savatcha</span>
+                    <span class="cart-count">0</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+    <nav class="categories-nav">
+        <div class="categories-container">
+
+            <a href="#" class="category-item">
+                <div class="category-icon"><i class="fas fa-prescription-bottle-alt"></i></div>
+                <span>Dori vositalari</span>
+            </a>
+
+            <a href="#" class="category-item">
+                <div class="category-icon"><i class="fas fa-bolt"></i></div>
+                <span>Vitaminlar va Biologik faol qo'shimchalar (B.F.Q.)</span>
+            </a>
+
+            <a href="#" class="category-item">
+                <div class="category-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                <span>O'simlik asosidagi mahsulotlar</span>
+            </a>
+
+            <a href="#" class="category-item">
+                <div class="category-icon"><i class="fas fa-venus-mars"></i></div>
+                <span>Reproduktiv salomatlik</span>
+            </a>
+
+            <a href="#" class="category-item">
+                <div class="category-icon"><i class="fas fa-smile"></i></div>
+                <span>Ona va bola</span>
+            </a>
+
+            <a href="#" class="category-item">
+                <div class="category-icon"><i class="fas fa-syringe"></i></div>
+                <span>Tibbiy vositalar</span>
+            </a>
+
+            <a href="#" class="category-item">
+                <div class="category-icon"><i class="fas fa-stethoscope"></i></div>
+                <span>Tibbiy asbob-uskunalar</span>
+            </a>
+
+            <a href="#" class="category-item">
+                <div class="category-icon"><i class="fas fa-hand-sparkles"></i></div>
+                <span>Gigiyena, go'zallik va parvarish</span>
+            </a>
+
+        </div>
+    </nav>
+    <div class="karusel-konteyner">
+        <div class="karusel-slaydlar">
+
+            <div class="slayd aktiv">
+                <div class="slayd-ichki slayd-1-fon">
+                    <div class="reklama-chap">
+                        <img src="./image/Paratsetamol.jfif" alt="Slayd 1 rasm">
+                    </div>
+                    <div class="reklama-ong">
+                        <h2>Paratsetamol</h2>
+                        <p>Bosh og‘rig‘i, tish og‘rig‘i, shamollash va grippda samarali.</p>
+                        <button class="batafsil-btn">Batafsil</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slayd">
+                <div class="slayd-ichki slayd-2-fon">
+                    <div class="reklama-chap">
+                        <img src="./image/Ibuprofen.jfif" alt="Slayd 2 rasm">
+                    </div>
+                    <div class="reklama-ong">
+                        <h2>Ibuprofen</h2>
+                        <p>Tish, bo‘g‘im, mushak og‘rig‘i hamda hayz og‘rig‘ida yordam beradi.</p>
+                        <button class="batafsil-btn">Batafsil</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slayd">
+                <div class="slayd-ichki slayd-3-fon">
+                    <div class="reklama-chap">
+                        <img src="./image/Nimesil(nimesulid).jfif" alt="Slayd 3 rasm">
+                    </div>
+                    <div class="reklama-ong">
+                        <h2>Nimesil (nimesulid)</h2>
+                        <p>Bo‘g‘im og‘rishi, shamollash, isitmada samarali.</p>
+                        <button class="batafsil-btn">Batafsil</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="karusel-tugma oldinga" id="prevBtn">❮</button>
+        <button class="karusel-tugma orqaga" id="nextBtn">❯</button>
+
+        <div class="karusel-indikatorlar">
+            <span class="indikator aktiv" data-slide-to="0"></span>
+            <span class="indikator" data-slide-to="1"></span>
+            <span class="indikator" data-slide-to="2"></span>
+        </div>
+    </div>
+    
+    <section class="products-section">
+        <div class="products-header">
+            <h2 class="section-title">Ommabop dorilar</h2>
+            <a href="#" class="all-products-link">Barcha mahsulotlar</a>
+        </div>
+        <div class="products-grid-container">
+
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/nim.jpg" alt="Teraflyu" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">100 000 soʻmdan</p>
+                    <p class="product-description">Azitrom</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/nosh.jpg" alt="Teraflyu" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">89 000 soʻmdan</p>
+                    <p class="product-description">Noshpa</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/kku.jpg" alt="Teraflyu" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">70 000 soʻmdan</p>
+                    <p class="product-description">Kupen</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/nnn.jpg" alt="Teraflyu" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">10 000 soʻmdan</p>
+                    <p class="product-description">Parastamol</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/ama.jpg" alt="Teraflyu" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">79 000 soʻmdan</p>
+                    <p class="product-description">Amaferon</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/si.jpg" alt="Teraflyu" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">20 000 soʻmdan</p>
+                    <p class="product-description">Siteramol</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/la.jpg" alt="Teraflyu" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">19 000 soʻmdan</p>
+                    <p class="product-description">Laringit</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/ass.jpg" alt="Teraflyu" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">39 000 soʻmdan</p>
+                    <p class="product-description">Ass</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Teraflyu.jfif" alt="Teraflyu" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">79 000 soʻmdan</p>
+                    <p class="product-description">Teraflyu ot gripp/prost., por. №10 (limon) Novartis</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Aler-G.jfif" alt="Aler-G" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">40 200 soʻmdan</p>
+                    <p class="product-description">Aler-G tab. 10mg №20 GM Pharmaceuticals Ltd, Gruziya</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Lorataltab.jfif" alt="Loratal" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">27 100 soʻmdan</p>
+                    <p class="product-description">Loratal tab. №10 "Nobel-FarmSanoat" OOO, Oʻzbekiston</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Nurofen.jfif" alt="Nurofen bolalar uchun" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">51 400 soʻmdan</p>
+                    <p class="product-description">Nurofen bolalar uchun (qulpnay) suspenziya 100 mg/5 ml, 150 ml №1 Reckitt Benckiser Healthcare International Ltd., Velikobritaniya</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Teraflyu.jfif" alt="Teraflyu" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">79 000 soʻmdan</p>
+                    <p class="product-description">Teraflyu ot gripp/prost., por. №10 (limon) Novartis</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Aler-G.jfif" alt="Aler-G" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">40 200 soʻmdan</p>
+                    <p class="product-description">Aler-G tab. 10mg №20 GM Pharmaceuticals Ltd, Gruziya</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Lorataltab.jfif" alt="Loratal" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">27 100 soʻmdan</p>
+                    <p class="product-description">Loratal tab. №10 "Nobel-FarmSanoat" OOO, Oʻzbekiston</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Nurofen.jfif" alt="Nurofen bolalar uchun" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">51 400 soʻmdan</p>
+                    <p class="product-description">Nurofen bolalar uchun (qulpnay) suspenziya 100 mg/5 ml, 150 ml №1 Reckitt Benckiser Healthcare International Ltd., Velikobritaniya</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Lorataltab.jfif" alt="Loratal" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">27 100 soʻmdan</p>
+                    <p class="product-description">Loratal tab. №10 "Nobel-FarmSanoat" OOO, Oʻzbekiston</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Nurofen.jfif" alt="Nurofen bolalar uchun" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">51 400 soʻmdan</p>
+                    <p class="product-description">Nurofen bolalar uchun (qulpnay) suspenziya 100 mg/5 ml, 150 ml №1 Reckitt Benckiser Healthcare International Ltd., Velikobritaniya</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <section class="products-section">
+        <div class="products-header">
+            <h2 class="section-title">Chegirma va aksiyalar</h2>
+            <a href="#" class="all-products-link">Barcha mahsulotlar</a>
+        </div>
+        <div class="products-grid-container">
+    
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Teraflyu.jfif" alt="Teraflyu" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">79 000 soʻmdan</p>
+                    <p class="product-description">Teraflyu ot gripp/prost., por. №10 (limon) Novartis</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Aler-G.jfif" alt="Aler-G" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">40 200 soʻmdan</p>
+                    <p class="product-description">Aler-G tab. 10mg №20 GM Pharmaceuticals Ltd, Gruziya</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Lorataltab.jfif" alt="Loratal" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">27 100 soʻmdan</p>
+                    <p class="product-description">Loratal tab. №10 "Nobel-FarmSanoat" OOO, Oʻzbekiston</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Nurofen.jfif" alt="Nurofen bolalar uchun" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">51 400 soʻmdan</p>
+                    <p class="product-description">Nurofen bolalar uchun (qulpnay) suspenziya 100 mg/5 ml, 150 ml №1 Reckitt Benckiser Healthcare International Ltd., Velikobritaniya</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Teraflyu.jfif" alt="Teraflyu" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">79 000 soʻmdan</p>
+                    <p class="product-description">Teraflyu ot gripp/prost., por. №10 (limon) Novartis</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Aler-G.jfif" alt="Aler-G" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">40 200 soʻmdan</p>
+                    <p class="product-description">Aler-G tab. 10mg №20 GM Pharmaceuticals Ltd, Gruziya</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Lorataltab.jfif" alt="Loratal" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">27 100 soʻmdan</p>
+                    <p class="product-description">Loratal tab. №10 "Nobel-FarmSanoat" OOO, Oʻzbekiston</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Nurofen.jfif" alt="Nurofen bolalar uchun" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">51 400 soʻmdan</p>
+                    <p class="product-description">Nurofen bolalar uchun (qulpnay) suspenziya 100 mg/5 ml, 150 ml №1 Reckitt Benckiser Healthcare International Ltd., Velikobritaniya</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Lorataltab.jfif" alt="Loratal" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">27 100 soʻmdan</p>
+                    <p class="product-description">Loratal tab. №10 "Nobel-FarmSanoat" OOO, Oʻzbekiston</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Nurofen.jfif" alt="Nurofen bolalar uchun" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">51 400 soʻmdan</p>
+                    <p class="product-description">Nurofen bolalar uchun (qulpnay) suspenziya 100 mg/5 ml, 150 ml №1 Reckitt Benckiser Healthcare International Ltd., Velikobritaniya</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <section class="products-section">
+        <div class="products-header">
+            <h2 class="section-title">Mavsumiy dorilar</h2>
+            <a href="#" class="all-products-link">Barcha mahsulotlar</a>
+        </div>
+        <div class="products-grid-container">
+    
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Teraflyu.jfif" alt="Teraflyu" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">79 000 soʻmdan</p>
+                    <p class="product-description">Teraflyu ot gripp/prost., por. №10 (limon) Novartis</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Aler-G.jfif" alt="Aler-G" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">40 200 soʻmdan</p>
+                    <p class="product-description">Aler-G tab. 10mg №20 GM Pharmaceuticals Ltd, Gruziya</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Lorataltab.jfif" alt="Loratal" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">27 100 soʻmdan</p>
+                    <p class="product-description">Loratal tab. №10 "Nobel-FarmSanoat" OOO, Oʻzbekiston</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Nurofen.jfif" alt="Nurofen bolalar uchun" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">51 400 soʻmdan</p>
+                    <p class="product-description">Nurofen bolalar uchun (qulpnay) suspenziya 100 mg/5 ml, 150 ml №1 Reckitt Benckiser Healthcare International Ltd., Velikobritaniya</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Teraflyu.jfif" alt="Teraflyu" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">79 000 soʻmdan</p>
+                    <p class="product-description">Teraflyu ot gripp/prost., por. №10 (limon) Novartis</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Aler-G.jfif" alt="Aler-G" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">40 200 soʻmdan</p>
+                    <p class="product-description">Aler-G tab. 10mg №20 GM Pharmaceuticals Ltd, Gruziya</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Lorataltab.jfif" alt="Loratal" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">27 100 soʻmdan</p>
+                    <p class="product-description">Loratal tab. №10 "Nobel-FarmSanoat" OOO, Oʻzbekiston</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Nurofen.jfif" alt="Nurofen bolalar uchun" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">51 400 soʻmdan</p>
+                    <p class="product-description">Nurofen bolalar uchun (qulpnay) suspenziya 100 mg/5 ml, 150 ml №1 Reckitt Benckiser Healthcare International Ltd., Velikobritaniya</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Lorataltab.jfif" alt="Loratal" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">27 100 soʻmdan</p>
+                    <p class="product-description">Loratal tab. №10 "Nobel-FarmSanoat" OOO, Oʻzbekiston</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="product-card">
+                <div class="product-image-box">
+                    <img src="./image/Nurofen.jfif" alt="Nurofen bolalar uchun" class="product-image">
+                </div>
+                
+                <div class="product-details">
+                    <p class="product-price">51 400 soʻmdan</p>
+                    <p class="product-description">Nurofen bolalar uchun (qulpnay) suspenziya 100 mg/5 ml, 150 ml №1 Reckitt Benckiser Healthcare International Ltd., Velikobritaniya</p>
+                    
+                    <button class="add-to-cart-btn">Savatga qoʻshish</button>
+                    
+                    <div class="product-status">
+                        <span class="status-available">Sotuvda mavjud</span>
+                        <span class="status-delivery">Bugun yetkazib beriladi</span>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <footer class="main-footer">
+
+        <div class="footer-top-bar">
+            <div class="footer-top-content">
+                <div class="contact-info">
+                    <span class="phone-number">+998 (71) 205-0-888</span>
+                    <span class="call-center">Call center</span>
+                </div>
+                <div class="telegram-info">
+                    <span class="telegram-link">Telegram</span>
+                    <span class="support-service">Yordam xizmati</span>
+                </div>
+                <div class="footer-logo">
+                    <h3>E-APTEKA </h3>
+                    </div>
+            </div>
+        </div>
+    
+        <div class="footer-links-container">
+            <div class="footer-links-grid">
+                
+                <div class="footer-column">
+                    <h3>Xaridor uchun</h3>
+                    <ul>
+                        <li><a href="#">Buyurtma qanday beriladi</a></li>
+                        <li><a href="#">Dorixona xaritasi</a></li>
+                        <li><a href="#">Toʻlov</a></li>
+                        <li><a href="#">Yetkazib berish</a></li>
+                        <li><a href="#">Kontaktlar</a></li>
+                        <li><a href="#">Ommaviy offerta</a></li>
+                        <li><a href="#">Sayt qoidalari</a></li>
+                        <li><a href="#">Xavfsizlik</a></li>
+                    </ul>
+                </div>
+    
+                <div class="footer-column">
+                    <h3>Biznes uchun</h3>
+                    <ul>
+                        <li><a href="#">Yetkazib beruvchi boʻling</a></li>
+                        <li><a href="#">Olib ketish punktini oching</a></li>
+                        <li><a href="#">Tenderlar</a></li>
+                        <li><a href="#">Ijara</a></li>
+                        <li><a href="#">Hamkorlik dasturi</a></li>
+                    </ul>
+                </div>
+    
+                <div class="footer-column">
+                    <h3>Karyera</h3>
+                    <ul>
+                        <li><a href="#">Boʻsh ish oʻrinlari</a></li>
+                        <li><a href="#">Haydovchi-kuryer</a></li>
+                        <li><a href="#">Kassir</a></li>
+                        <li><a href="#">Yigʻluvchi</a></li>
+                        <li><a href="#">Sotuvchi</a></li>
+                    </ul>
+                </div>
+    
+                <div class="footer-column">
+                    <h3>Kompaniya</h3>
+                    <ul>
+                        <li><a href="#">E-APTEKA  kompaniyasi haqida</a></li>
+                        <li><a href="#">Rekvizitlar</a></li>
+                        <li><a href="#">OAV uchun maʼlumot</a></li>
+                        <li><a href="#">Kompaniya siyosati</a></li>
+                        <li><a href="#">Investorlar va aksiyadorlar uchun</a></li>
+                    </ul>
+                </div>
+    
+                <div class="footer-social-column">
+                    <h3>E-APTEKA ijtimoiy tarmoqlarda</h3>
+                    
+                    <div class="social-icons">
+                        <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon vk"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon youtube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon telegram-icon"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon x-icon"><i class="fab fa-x-twitter"></i></a>
+                    </div>
+    
+                    <div class="qr-code-box">
+                        <div class="qr-code-placeholder"></div>
+                        <div class="app-links">
+                            <p class="app-text">Mobil ilovada chegirmalar, promokodlar va aksiyalar</p>
+                            <a href="#" class="app-btn app-store"><i class="fab fa-apple"></i> App Store</a>
+                            <a href="#" class="app-btn telegram-app">Telegram</a>
+                        </div>
+                    </div>
+                </div>
+    
+            </div>
+        </div>
+    
+        <div class="footer-bottom-bar">
+            <p class="copyright">
+                © 2020-2025 E-APTEKA. Barcha huquqlar himoyalangan.
+            </p>
+            <div class="language-switch">
+                <button class="lang-btn active">Toshkent</button>
+                <button class="lang-btn">Ruschada</button>
+            </div>
+        </div>
+    
+    </footer>
+    <script src="./script/script.js"></script>
+    <script src="./script.js"></script>
+    <script src="./productsData.js"></script>
+    <script>
+        const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
+        const cartCountElement = document.querySelector('.cart-count');
+    
+        let cartCount = 0;
+    
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', function(event) {
+                const productCard = event.target.closest('.product-card');
+    
+                if (productCard) {
+                    const productName = productCard.querySelector('.product-description')?.textContent.trim();
+                    
+                    const productPrice = productCard.querySelector('.product-price')?.textContent.trim();
+                    
+                    const productImageSrc = productCard.querySelector('.product-image')?.getAttribute('src');
+    
+                    console.log('Mahsulot savatga qoʻshildi:');
+                    console.log('Nomi:', productName);
+                    console.log('Narxi:', productPrice);
+                    console.log('Rasm manbasi:', productImageSrc);
+                    console.log('---');
+    
+                    // Savat sonini oshirish va ko'rsatish
+                    cartCount++;
+                    if (cartCountElement) {
+                        cartCountElement.textContent = cartCount;
+                    }
+    
+                   
+                    alert(`${productName} savatga qo'shildi!`);
+                }
+            });
+        });
+    
+        function loadCartCount() {
+            if (cartCountElement) {
+                cartCountElement.textContent = cartCount;
+            }
+        }
+    
+        window.onload = loadCartCount;
+    </script>
+</body>
+
+</html>

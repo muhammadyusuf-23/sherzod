@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-APTEKA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo">
+                <a href="./index.html">
+                    <h3 class="name">E-Apteka</h3>
+                </a>
+            </div>
+
+            <div class="search-container">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Dori, vitamin, kosmetika qidirish..."
+                        class="search-input">
+                    <button id="searchButton" class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+
+
+            <nav class="user-nav">
+                <a href="./katalog.html" class="nav-item">
+                    <i class="fas fa-list-alt"></i>
+                    <span>Katalog</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Filiallar</span>
+                </a>
+                <a href="./register.html" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>Kirish</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="cart-main-container">
+        <div class="cart-page-content">
+            <div id="delivery-section" class="checkout-card hidden">
+                <h2 class="section-title">Yetkazib berish ma'lumotlari</h2>
+                <div class="delivery-form">
+                    <div class="input-field">
+                        <label for="user-fname">Ism va Familiya</label>
+                        <input type="text" id="user-fname" placeholder="Masalan: Sherzod Ortiqboyev">
+                    </div>
+                    <div class="input-field">
+                        <label for="user-address">Yetkazib berish manzili</label>
+                        <input type="text" id="user-address" placeholder="Ko'cha, uy raqami, kvartira">
+                    </div>
+                    <div class="input-field">
+                        <label for="user-phone">Telefon raqami</label>
+                        <input type="tel" id="user-phone" value="+998" placeholder="+998 94 844 47 77">
+                    </div>
+                    <button onclick="goToPaymentFromDelivery()" class="btn-primary">
+                        To'lovga o'tish <i class="fas fa-credit-card"></i>
+                    </button>
+                    <button onclick="backToCart()" class="btn-secondary" style="margin-top: 10px; background: none; color: #64748b; border: 1px solid #e2e8f0;">
+                        Orqaga qaytish
+                    </button>
+                </div>
+            </div>
+            <div id="cart-section">
+                <div id="cart-summary" class="cart-summary-box"> 
+                    <p>Umumiy narx: <span id="cart-total-price">0 soʻm</span></p>
+                </div>
+            
+               <div class="box">
+                <div id="cart-items-container" class="cart-items-list"></div>
+               </div>
+        
+                <div id="checkout-btn-container" style="text-align: center; margin-top: 30px;">
+                    <button onclick="goToPayment()" class="btn-primary" style="padding: 15px 50px; font-size: 1.2rem;">
+                        Rasmiylashtirish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+    
+            <div id="payment-section" class="checkout-card hidden">
+                <h2 class="section-title">To'lov usulini tanlang</h2>
+                <div class="payment-methods">
+                    <label class="method-option">
+                        <input type="radio" name="pay-system" value="click" onclick="showCardInput()">
+                        <div class="method-box">
+                            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUCAMAAABC4vDmAAAAn1BMVEX///8AAAAAZf/6+vrHx8clJSXz8/Ojo6O4uLgpKSnj4+MAXf+pqakAYf+MjIz39/cAWv9xcXEAUf+Dg4Pc3Nyvr685OTnQ0NAYGBhbW1sMDAxNTU2Rqf9TU1MTExPe5v9+oP8eHh7x9f+amppAQEBpaWmmu//k7P9ahf9wlv+Gpf9BeP/K1/8baf9RfP/W4P9mjf8AR/+Wsv+4yP+ywf+2vOCtAAADmUlEQVR4nO2X23qiMBRGxSCikZOIh6pVa1U8tZ3a93+2gZwkAhbGz7n6140x2cpyJ9mJjQYAAAAAAAAAAAAAAAAAAAAAAAAAAAD/B++5X7/YzmbbXZVIErquGw6SlhnM3W5xkOemQeZDSru46VOfNvcVtIiRkjzPTl+HxVbWazrYfsTpkPgwKN1WliJD1nCLpVoPSi1iv6nwv96qSrFXY0OeIbVwaDODf/xlCpVU53mZOp2dpgY937fS11Rn8ASpnXPjlFgd786gkmrY81YwKg56SOrtQzlRNYs0riaVtMuCHpJayjXu08NS7sFm/94ezEqV8ojUqS+Ts0wft1fb8DMT1G2/Jw9YhSOiS43CBNcSQdE06R0HpnUrZYaM0qTeQr4cPTUzIenvr0HuyhBMupoUW+grXjx7LRk0HelSXf7xqHqiRGb8mexZihn8I9e6NTUy2DmpTirlTbJBUVbKe2F9vcpOjRmXcq7bbSeX2I/omBsa3UKpUA8aXaVIwCtsdafGkc8e/b52iVQ5Yv7W/DGdybuYHFIgZfOx1VxkdWgpKa47qXObEFJ+ZrMdhNQXe2dxl3XXsuwXIZOXEofgwLLMoZhlLhWZ3NKq4aTSEqutQc5i+njy7MwiHfBU5aV4ED9uLNZ+FVIb9kNei4t+GbIi+BfZ8y0X+oK9ZdlviTHTTojyUmu1thJGURpFLLUb62w8hqrn/RPvuPT1ms4WyUT/UE4qLFjKGalpPadG40dWS4flaitLOhWSbEkFv0gF96V+K/55YnWyxD8/H7K++0sxPC/4qcWZmugVm0tN2ZoalxzapSzUxYX6vmw6Z1m3XLbVxYZes+OibE2J1RzxM4VL9djnjVXlI0bwKbNzxWku5Cjf0mGmHeSlRsZ1kvkWfVd1asOXVd1/PRf/1sm/nsaiTgVdz2qPhUxZnQoGHumtWNNWUuKUCu4IFHLqa9c8xzllBm1DZ1N0zJg3QXPvevZ1eVftS8zpnLmk0/NCGwz051mFZ5+rxYwH2VuCMLbrWu1imSynv7+5CnvZw7aVruYCKc2qlZaAzH1KJLteWU+5nCl1HEqPp/xYNBRPWwXsDNOlxrySmzJoPGFBFisGazbGf1bJP4x7kMsyjg+XwjHPdjfzSdiW39ru9XrtxGWQNiJx2BLbDdIgUZNIL4W/8aK03f6n//DkTjUh9wZVkFe3HgEAAAAAAAAAAAAAAAAAAAAAAAAAAFDEX3lSNRbto1jPAAAAAElFTkSuQmCC" alt="Click" width="100">
+                        </div>
+                    </label>
+                    <label class="method-option">
+                        <input type="radio" name="pay-system" value="payme" onclick="showCardInput()">
+                        <div class="method-box">
+                            <img src="https://cdn.payme.uz/logo/payme_color.svg" alt="Payme" width="100">
+                        </div>
+                    </label>
+                </div>
+    
+                <div id="card-input-box" class="hidden">
+                    <div class="input-field">
+                        <label>Karta raqami</label>
+                        <input type="text" id="card-num" placeholder="8600 **** **** ****" maxlength="19">
+                    </div>
+                    <div class="input-field">
+                        <label>Muddati</label>
+                        <input type="text" id="card-exp" placeholder="MM/YY" maxlength="5">
+                    </div>
+                    <button onclick="goToSms()" class="btn-primary">Kodni olish</button>
+                </div>
+            </div>
+    
+            <div id="sms-section" class="checkout-card hidden">
+                <div class="sms-verify" style="text-align: center;">
+                    <i class="fas fa-shield-alt" style="font-size: 3rem; color: #4f46e5;"></i>
+                    <h3>SMS Kodni kiriting</h3>
+                    <input type="text" id="sms-code" placeholder="· · · ·" maxlength="4"
+                        style="font-size: 2rem; text-align: center; width: 150px; margin: 20px 0; border: 2px solid #ddd; border-radius: 10px;">
+                    <button onclick="processPayment()" class="btn-success">To'lovni tasdiqlash</button>
+                </div>
+            </div>
+    
+            <div id="receipt-section" class="receipt-wrapper hidden">
+                <div class="receipt-paper" id="printable-receipt">
+                    <div class="receipt-header" style="text-align: center;">
+                        <div class="success-icon" style="color: green; font-size: 3rem;">✓</div>
+                        <h3>To'lov muvaffaqiyatli!</h3>
+                        <p id="receipt-date"></p>
+                    </div>
+                    <div class="receipt-divider" style="border-top: 2px dashed #ccc; margin: 15px 0;"></div>
+                    <div id="receipt-items-list"></div>
+                    <div class="receipt-divider" style="border-top: 2px dashed #ccc; margin: 15px 0;"></div>
+                    <div class="receipt-row total" style="font-weight: bold; display: flex; justify-content: space-between;">
+                        <span>JAMI:</span>
+                        <span id="receipt-total-amount"></span>
+                    </div>
+                    <div class="receipt-footer" style="text-align: center; margin-top: 20px;">
+                        <img id="qr-code-img" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=E-Apteka-Check" alt="QR" width="120">
+                        <p>Xaridingiz uchun rahmat!</p>
+                    </div>
+                </div>
+                <button onclick="window.location.href='index.html'" class="btn-primary" style="background: #6c757d; margin-top: 20px;">Asosiy sahifaga qaytish</button>
+            </div>
+    
+            <div id="empty-cart-message" class="empty-cart-container" style="display: none; text-align: center; margin-top: 50px;">
+                <h2>Savatchangiz bo'sh</h2>
+                <a href="index.html" class="btn-primary" style="display: inline-block; text-decoration: none; margin-top: 20px;">Xarid qilishni boshlash</a>
+            </div>
+        </div>
+    </main>
+
+    <style>
+        /* Yetkazib berish formasi stili */
+.delivery-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.checkout-card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    margin-top: 20px;
+    animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.input-field input {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #f1f5f9;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+.input-field input:focus {
+    border-color: #4f46e5;
+    outline: none;
+    background: #fdfdff;
+}
+
+.btn-secondary {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+}
+        
+/* Umumiy sahifa foni va shrifti */
+body {
+    background-color: #f4f7fe;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    margin: 0;
+}
+
+/* Asosiy konteynerni markazlashtirish */
+.cart-page-content {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* 1. Savat va Summa qismi */
+.cart-summary-box {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: white;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
+}
+
+.cart-summary-box p { margin: 0; font-size: 1.1rem; opacity: 0.9; }
+#cart-total-price { font-size: 2rem; font-weight: 800; display: block; }
+
+/* 2. To'lov bloklari (Katalog kabi chiroyli kartochka) */
+.checkout-card {
+    background: white;
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: 0 4px 25px rgba(0,0,0,0.05);
+    margin-top: 20px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #1e293b;
+}
+
+/* To'lov usullari (Click/Payme) - tartibli joylashishi uchun */
+.payment-methods {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.method-option {
+    flex: 1;
+    position: relative;
+    cursor: pointer;
+}
+
+.method-option input {
+    position: absolute;
+    opacity: 0; /* Radio tugmani yashiramiz */
+}
+
+.method-box {
+    border: 2px solid #f1f5f9;
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f8fafc;
+    transition: 0.3s;
+    height: 70px;
+}
+
+.method-option input:checked + .method-box {
+    border-color: #4f46e5;
+    background: #f5f7ff;
+}
+
+/* Input maydonlari */
+.input-field {
+    margin-bottom: 15px;
+}
+
+.input-field label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+.input-field input {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #f1f5f9;
+    border-radius: 12px;
+    background: #f8fafc;
+    font-size: 1rem;
+    box-sizing: border-box; /* Input chetga chiqib ketmasligi uchun muhim! */
+    transition: 0.3s;
+}
+
+.input-field input:focus {
+    outline: none;
+    border-color: #4f46e5;
+    background: white;
+}
+
+/* Tugmalar */
+.btn-primary, .btn-success {
+    width: 100%;
+    padding: 16px;
+    border-radius: 14px;
+    border: none;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary { background: #4f46e5; color: white; }
+.btn-primary:hover { background: #4338ca; transform: translateY(-2px); }
+
+.btn-success { background: #10b981; color: white; }
+
+/* Yashirish funksiyasi */
+.hidden { display: none !important; }
+
+/* Chek va SMS bo'limi */
+.sms-verify h3 { margin-top: 15px; color: #1e293b; }
+
+.cart-page-content { max-width: 600px; margin: 0 auto; padding: 20px; font-family: sans-serif; }
+.hidden { display: none !important; }
+
+/* Savat summasi */
+.cart-summary-box { background: #4f46e5; color: white; padding: 20px; border-radius: 15px; text-align: center; margin-bottom: 20px; }
+#cart-total-price { font-size: 1.8rem; font-weight: bold; }
+
+/* Mahsulot kartochkasi */
+.cart-item { 
+    position: relative; 
+    display: flex; 
+    align-items: center; 
+    background: white; 
+    padding: 15px; 
+    margin-bottom: 10px; 
+    border-radius: 12px; 
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1); 
+}
+.cart-item img { width: 60px; height: 60px; object-fit: contain; margin-right: 15px; }
+
+/* O'CHIRISH TUGMASI */
+.delete-item-btn {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: #fff5f5;
+    color: #ff4d4f;
+    border: 1px solid #ffccc7;
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.delete-item-btn:hover { background: #ff4d4f; color: white; }
+
+/* To'lov usullari */
+.payment-methods { display: flex; gap: 10px; margin: 20px 0; }
+.method-box { border: 2px solid #eee; padding: 15px; border-radius: 10px; cursor: pointer; flex: 1; text-align: center; }
+input[type="radio"]:checked + .method-box { border-color: #4f46e5; background: #f0f7ff; }
+.method-option input { display: none; }
+
+/* Tugmalar */
+.btn-primary, .btn-success { background: #4f46e5; color: white; border: none; padding: 12px 20px; border-radius: 10px; cursor: pointer; width: 100%; font-weight: bold; }
+.btn-success { background: #10b981; }
+
+/* Chek */
+.receipt-paper { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.1); }
+
+.box {
+    display: flex;
+    align-items: center;
+    margin:  o a;
+}
+
+        button {
+            font-weight: 700;
+            color: black;
+            margin: 5px;
+            padding: 10px;
+            background: #007bff;
+            border: none;
+            border-radius: 10px;
+        }
+
+        /* Asosiy konteyner: Boshqa CSSlarga xalaqit bermaslik uchun barcha qoidalar shu yerdan boshlanadi */
+        .cart-main-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-family: sans-serif;
+            /* O'qilishi oson font */
+        }
+
+        /* --- Umumiy joylashuv (Umumiy narx tepada, kartochkalar pastda) --- */
+        .cart-main-container .cart-page-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* Gorizontal markazlashtirish */
+            gap: 30px;
+        }
+
+        /* --- Umumiy narx qutisi (Tepa Markazda) --- */
+        .cart-main-container #cart-summary {
+            padding: 15px 30px;
+            border: 1px solid #007bff;
+            border-radius: 8px;
+            background-color: #e6f7ff;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            display: block;
+            width: fit-content;
+            margin: 0 auto 20px auto;
+        }
+
+        .cart-main-container #cart-summary p {
+            margin: 0;
+            font-size: 1.2em;
+        }
+
+        .cart-main-container #cart-total-price {
+            color: #28a745;
+            font-size: 1.5em;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+
+        /* --- Kartochkalar ro'yxati (Pastda yonma-yon) --- */
+        .cart-main-container #cart-items-container {
+            display: grid;
+            /* Moslashuvchan Grid: kamida 300px kenglikdagi elementlar yonma-yon qo'yiladi */
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+
+        /* --- Har bir kartochka uslubi (.cart-item) --- */
+        .cart-main-container .cart-item {
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            box-sizing: border-box;
+            transition: box-shadow 0.2s;
+        }
+
+        /* --- RASMLAR UCHUN MAXSUS QOIDALAR (Markazda va To'liq ko'rinishi) --- */
+        .cart-main-container .cart-item .image-container {
+            /* Rasmni ushlab turuvchi konteyner (Agar HTMLda qo'shgan bo'lsangiz) */
+            display: flex;
+            justify-content: center;
+            /* Gorizontal markazlashtirish */
+            align-items: center;
+            height: 200px;
+            /* Rasm uchun qat'iy balandlik berish */
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-main-container .cart-item img {
+            max-width: 100%;
+            max-height: 100%;
+            /* Konteyner ichida to'liq sig'ishini ta'minlash */
+            height: auto;
+            object-fit: contain;
+            /* Rasmni siqmasdan to'liq ko'rsatish */
+            margin: 0 auto;
+            /* Rasmni markazlashtirish */
+            display: block;
+        }
+
+        /* --- Yozuvlar uslubi --- */
+        .cart-main-container .cart-item .product-name {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .cart-main-container .cart-item .price-info {
+            font-size: 0.95em;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        .cart-main-container .cart-item .total-price {
+            font-size: 1em;
+            font-weight: 600;
+            color: #007bff;
+            margin-top: 5px;
+        }
+
+        /* --- Miqdorni boshqarish va o'chirish tugmachalari (.cart-controls) --- */
+        .cart-main-container .cart-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+            /* Kontrollarni pastga itarish uchun */
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            width: 100%;
+        }
+
+        .cart-main-container .quantity-control {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .cart-main-container .quantity-control button {
+            /* + va - tugmachalari */
+            background-color: #f8f8f8;
+            border: none;
+            padding: 6px 14px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #555;
+            transition: background-color 0.2s, color 0.2s;
+            line-height: 1;
+        }
+
+        .cart-main-container .quantity-control button:hover {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+
+        .cart-main-container .quantity-control span {
+            /* Miqdor soni */
+            padding: 6px 10px;
+            font-size: 1em;
+            font-weight: 500;
+            background-color: #fff;
+            min-width: 25px;
+            text-align: center;
+            border-left: 1px solid #ccc;
+            border-right: 1px solid #ccc;
+        }
+
+        .cart-main-container .remove-btn {
+            /* O'chirish tugmasi */
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 1.2em;
+            line-height: 1;
+            transition: background-color 0.2s, transform 0.1s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-main-container .remove-btn:hover {
+            background-color: #c82333;
+            transform: translateY(-1px);
+        }
+    </style>
+
+    <footer class="main-footer">
+
+        <div class="footer-top-bar">
+            <div class="footer-top-content">
+                <div class="contact-info">
+                    <span class="phone-number">+998 (71) 205-0-888</span>
+                    <span class="call-center">Call center</span>
+                </div>
+                <div class="telegram-info">
+                    <span class="telegram-link">Telegram</span>
+                    <span class="support-service">Yordam xizmati</span>
+                </div>
+                <div class="footer-logo">
+                    <h3>E-APTEKA </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-links-container">
+            <div class="footer-links-grid">
+
+                <div class="footer-column">
+                    <h3>Xaridor uchun</h3>
+                    <ul>
+                        <li><a href="#">Buyurtma qanday beriladi</a></li>
+                        <li><a href="#">Dorixona xaritasi</a></li>
+                        <li><a href="#">Toʻlov</a></li>
+                        <li><a href="#">Yetkazib berish</a></li>
+                        <li><a href="#">Kontaktlar</a></li>
+                        <li><a href="#">Ommaviy offerta</a></li>
+                        <li><a href="#">Sayt qoidalari</a></li>
+                        <li><a href="#">Xavfsizlik</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Biznes uchun</h3>
+                    <ul>
+                        <li><a href="#">Yetkazib beruvchi boʻling</a></li>
+                        <li><a href="#">Olib ketish punktini oching</a></li>
+                        <li><a href="#">Tenderlar</a></li>
+                        <li><a href="#">Ijara</a></li>
+                        <li><a href="#">Hamkorlik dasturi</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Karyera</h3>
+                    <ul>
+                        <li><a href="#">Boʻsh ish oʻrinlari</a></li>
+                        <li><a href="#">Haydovchi-kuryer</a></li>
+                        <li><a href="#">Kassir</a></li>
+                        <li><a href="#">Yigʻluvchi</a></li>
+                        <li><a href="#">Sotuvchi</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Kompaniya</h3>
+                    <ul>
+                        <li><a href="#">E-APTEKA kompaniyasi haqida</a></li>
+                        <li><a href="#">Rekvizitlar</a></li>
+                        <li><a href="#">OAV uchun maʼlumot</a></li>
+                        <li><a href="#">Kompaniya siyosati</a></li>
+                        <li><a href="#">Investorlar va aksiyadorlar uchun</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-social-column">
+                    <h3>E-APTEKA ijtimoiy tarmoqlarda</h3>
+
+                    <div class="social-icons">
+                        <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon vk"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon youtube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon telegram-icon"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon x-icon"><i class="fab fa-x-twitter"></i></a>
+                    </div>
+
+                    <div class="qr-code-box">
+                        <div class="qr-code-placeholder"></div>
+                        <div class="app-links">
+                            <p class="app-text">Mobil ilovada chegirmalar, promokodlar va aksiyalar</p>
+                            <a href="#" class="app-btn app-store"><i class="fab fa-apple"></i> App Store</a>
+                            <a href="#" class="app-btn telegram-app">Telegram</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="footer-bottom-bar">
+            <p class="copyright">
+                © 2020-2025 E-APTEKA. Barcha huquqlar himoyalangan.
+            </p>
+            <div class="language-switch">
+                <button class="lang-btn active">Toshkent</button>
+                <button class="lang-btn">Ruschada</button>
+            </div>
+        </div>
+
+    </footer>
+    <script src="script.js"></script>
+    <script>
+        // 1. Savatdan ma'lumotlarni to'ldirishga o'tish
+function goToPayment() {
+    document.getElementById('cart-section').classList.add('hidden');
+    document.getElementById('delivery-section').classList.remove('hidden');
+}
+
+// 2. Ma'lumotlardan to'lov usuliga o'tish
+function goToPaymentFromDelivery() {
+    const name = document.getElementById('user-fname').value;
+    const address = document.getElementById('user-address').value;
+    const phone = document.getElementById('user-phone').value;
+
+    if (name.length < 3 || address.length < 5 || phone.length < 9) {
+        alert("Iltimos, barcha maydonlarni to'g'ri to'ldiring!");
+        return;
+    }
+
+    document.getElementById('delivery-section').classList.add('hidden');
+    document.getElementById('payment-section').classList.remove('hidden');
+}
+
+// 3. Orqaga qaytish funksiyasi
+function backToCart() {
+    document.getElementById('delivery-section').classList.add('hidden');
+    document.getElementById('cart-section').classList.remove('hidden');
+}
+    </script>
+</body>
+
+</html>

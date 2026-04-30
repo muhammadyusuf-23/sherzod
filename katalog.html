@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-APTEKA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo">
+                <a href="./index.html">
+                    <h3 class="name">E-Apteka</h3>
+                </a>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Dori, vitamin, kosmetika qidirish..." class="search-input">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+
+            </div>
+
+
+            <nav class="user-nav">
+                <a href="./katalog.html" class="nav-item">
+                    <i class="fas fa-list-alt"></i>
+                    <span>Katalog</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Filiallar</span>
+                </a>
+                <a href="./register.html" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>Kirish</span>
+                </a>
+                <a href="./shop.html" class="nav-item cart-item">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Savatcha</span>
+                    <span class="cart-count">0</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 class="catalog-title">Katalog</h1>
+
+        <div class="cards-wrapper">
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="icon-circle">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <h3 class="category-title">Dori vositalari</h3>
+                </div>
+                <ul class="subcategory-list">
+                    <li>Bakteriyalarga qarshi</li>
+                    <li>Antibiotiklar</li>
+                    <li>Allergiyaga qarshi</li>
+                    <li>Qon suyultiruvchi vositalar</li>
+                    <li>Antiseptik va dezinfeksiya uchun</li>
+                    <li>Gemarroy va tomir xastaliklarini davolash</li>
+                    <li>Jigar va safro uchun</li>
+                    <li>Ginekologik dori vositalari</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="icon-circle">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="category-title">Vitaminlar va Biologik faol qo'shimchalar (B.F.Q.)</h3>
+                </div>
+                <ul class="subcategory-list">
+                    <li>B.F.Q.lar</li>
+                    <li>Vitamin va mineral qo'shimchalar</li>
+                    <li>Bolalar va o'smirlar uchun</li>
+                    <li>Ayollar uchun</li>
+                    <li><a href="#" class="highlighted-link">Ko'z salomatligi uchun</a></li>
+                    <li>Monovitaminlar</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="icon-circle">
+                        <i class="fas fa-cloud-sun"></i>
+                    </div>
+                    <h3 class="category-title">O'simlik asosidagi mahsulotlar</h3>
+                </div>
+                <ul class="subcategory-list short-list">
+                    <li>Gastroenterologik vositalar</li>
+                    <li>Yurak qon tomir tizimi</li>
+                    <li>Dorivor o'tlar, mevalar, yig'ma jamlanmalar</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</body>
+
+
+<footer class="main-footer">
+
+    <div class="footer-top-bar">
+        <div class="footer-top-content">
+            <div class="contact-info">
+                <span class="phone-number">+998 (71) 205-0-888</span>
+                <span class="call-center">Call center</span>
+            </div>
+            <div class="telegram-info">
+                <span class="telegram-link">Telegram</span>
+                <span class="support-service">Yordam xizmati</span>
+            </div>
+            <div class="footer-logo">
+                <h3>E-APTEKA </h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-links-container">
+        <div class="footer-links-grid">
+
+            <div class="footer-column">
+                <h3>Xaridor uchun</h3>
+                <ul>
+                    <li><a href="#">Buyurtma qanday beriladi</a></li>
+                    <li><a href="#">Dorixona xaritasi</a></li>
+                    <li><a href="#">Toʻlov</a></li>
+                    <li><a href="#">Yetkazib berish</a></li>
+                    <li><a href="#">Kontaktlar</a></li>
+                    <li><a href="#">Ommaviy offerta</a></li>
+                    <li><a href="#">Sayt qoidalari</a></li>
+                    <li><a href="#">Xavfsizlik</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Biznes uchun</h3>
+                <ul>
+                    <li><a href="#">Yetkazib beruvchi boʻling</a></li>
+                    <li><a href="#">Olib ketish punktini oching</a></li>
+                    <li><a href="#">Tenderlar</a></li>
+                    <li><a href="#">Ijara</a></li>
+                    <li><a href="#">Hamkorlik dasturi</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Karyera</h3>
+                <ul>
+                    <li><a href="#">Boʻsh ish oʻrinlari</a></li>
+                    <li><a href="#">Haydovchi-kuryer</a></li>
+                    <li><a href="#">Kassir</a></li>
+                    <li><a href="#">Yigʻluvchi</a></li>
+                    <li><a href="#">Sotuvchi</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Kompaniya</h3>
+                <ul>
+                    <li><a href="#">E-APTEKA kompaniyasi haqida</a></li>
+                    <li><a href="#">Rekvizitlar</a></li>
+                    <li><a href="#">OAV uchun maʼlumot</a></li>
+                    <li><a href="#">Kompaniya siyosati</a></li>
+                    <li><a href="#">Investorlar va aksiyadorlar uchun</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-social-column">
+                <h3>E-APTEKA ijtimoiy tarmoqlarda</h3>
+
+                <div class="social-icons">
+                    <a href="#" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon vk"><i class="fab fa-vk"></i></a>
+                    <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon youtube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="social-icon telegram-icon"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="#" class="social-icon twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon x-icon"><i class="fab fa-x-twitter"></i></a>
+                </div>
+
+                <div class="qr-code-box">
+                    <div class="qr-code-placeholder"></div>
+                    <div class="app-links">
+                        <p class="app-text">Mobil ilovada chegirmalar, promokodlar va aksiyalar</p>
+                        <a href="#" class="app-btn app-store"><i class="fab fa-apple"></i> App Store</a>
+                        <a href="#" class="app-btn telegram-app">Telegram</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+        <p class="copyright">
+            © 2020-2025 E-APTEKA. Barcha huquqlar himoyalangan.
+        </p>
+        <div class="language-switch">
+            <button class="lang-btn active">Toshkent</button>
+            <button class="lang-btn">Ruschada</button>
+        </div>
+    </div>
+
+</footer>
+<script src="script.js"></script>
+</body>
+
+</html>
