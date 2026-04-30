@@ -1,0 +1,121 @@
+:root {
+    --primary: #2563eb;
+    --secondary: #64748b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --sidebar: #0f172a;
+    --bg: #f8fafc;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+body { display: flex; background: var(--bg); color: #1e293b; height: 100vh; overflow: hidden; }
+
+/* Sidebar */
+.sidebar { width: 260px; background: var(--sidebar); color: white; display: flex; flex-direction: column; }
+.brand { padding: 30px 20px; font-size: 22px; font-weight: 800; color: #38bdf8; display: flex; align-items: center; gap: 10px; }
+.brand small { font-size: 10px; opacity: 0.6; }
+
+.nav-item { padding: 15px 25px; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 15px; opacity: 0.7; }
+.nav-item:hover, .nav-item.active { background: #1e293b; opacity: 1; border-left: 4px solid #38bdf8; }
+
+/* Main Content Area */
+.content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
+.top-bar { height: 70px; background: white; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; }
+
+.search-wrapper { background: #f1f5f9; padding: 8px 15px; border-radius: 8px; width: 300px; }
+.search-wrapper input { border: none; background: transparent; outline: none; margin-left: 10px; width: 80%; }
+
+/* Dashboard Cards */
+.stat-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 30px; }
+.card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+.bg-green { border-bottom: 4px solid var(--success); }
+.bg-blue { border-bottom: 4px solid var(--primary); }
+.bg-orange { border-bottom: 4px solid var(--warning); }
+.bg-red { border-bottom: 4px solid var(--danger); }
+
+/* Tab Management */
+.tab-content { display: none; padding: 0 30px 30px 30px; animation: fadeIn 0.3s ease; }
+.tab-content.active { display: block; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Table Styling */
+.data-table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; }
+.data-table th { background: #f8fafc; padding: 15px; text-align: left; font-size: 13px; color: var(--secondary); }
+.data-table td { padding: 15px; border-top: 1px solid #e2e8f0; }
+
+.dashboard-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; padding: 0 30px; }
+
+/* Omborxona uchun maxsus uslublar */
+.mini-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    object-fit: cover;
+    margin-right: 12px;
+    border: 1px solid #ddd;
+}
+
+.product-cell {
+    display: flex;
+    align-items: center;
+}
+
+.category-tag {
+    background: #eef2ff;
+    color: #4338ca;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.stock-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.status-danger {
+    background: #fee2e2;
+    color: #b91c1c;
+    animation: pulse 2s infinite;
+}
+
+.status-safe {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.price-text {
+    color: #1e293b;
+    font-size: 14px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-icon {
+    border: none;
+    background: #f1f5f9;
+    padding: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-icon.edit:hover { background: #dbeafe; color: #2563eb; }
+.btn-icon.delete:hover { background: #fee2e2; color: #ef4444; }
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.6; }
+    100% { opacity: 1; }
+}
